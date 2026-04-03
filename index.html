@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sirisha Kancherla | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--surface:#1e1e2e;
+  --border:#2a2a3e;--text:#e8e8f0;--muted:#8888aa;
+  --accent:#00e5ff;--accent2:#7c3aed;--accent3:#f59e0b;
+  --card:#16162a;--shadow:0 0 40px rgba(0,229,255,0.08);
+  --nav-w:72px;--font-display:'Syne',sans-serif;--font-mono:'Space Mono',monospace;
+}
+[data-theme="light"]{
+  --bg:#f0f0f8;--bg2:#e8e8f5;--bg3:#dcdcf0;--surface:#fff;
+  --border:#c8c8e0;--text:#1a1a2e;--muted:#666688;--card:#fff;
+  --shadow:0 0 40px rgba(124,58,237,0.1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-display);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .4s,color .4s}
+
+/* NAV */
+#sidenav{position:fixed;left:0;top:0;width:var(--nav-w);height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:24px 0;gap:4px;z-index:1000;transition:background .4s,border-color .4s}
+.nav-logo{font-family:var(--font-mono);font-size:18px;font-weight:700;color:var(--accent);margin-bottom:16px;letter-spacing:-1px}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;width:58px;padding:10px 6px;border-radius:12px;cursor:pointer;transition:all .25s;text-decoration:none;color:var(--muted);font-size:9px;font-family:var(--font-mono);letter-spacing:.5px;border:1px solid transparent}
+.nav-item:hover,.nav-item.active{color:var(--accent);background:rgba(0,229,255,0.08);border-color:rgba(0,229,255,0.2)}
+.nav-item i{font-size:15px;margin-bottom:1px}
+.nav-spacer{flex:1}
+#theme-toggle{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:all .25s}
+#theme-toggle:hover{color:var(--accent);border-color:var(--accent)}
+
+/* MAIN */
+main{margin-left:var(--nav-w);min-height:100vh}
+section{min-height:100vh;padding:80px 64px;display:flex;flex-direction:column;justify-content:center}
+
+/* HERO */
+#home{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--bg) 0%,var(--bg3) 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;max-width:1100px}
+.hero-eyebrow{font-family:var(--font-mono);font-size:12px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;opacity:0;animation:fadeUp .6s .3s forwards}
+#hero-name{font-size:clamp(44px,5.5vw,82px);font-weight:800;line-height:1;letter-spacing:-3px;margin-bottom:18px;min-height:1.2em}
+.hero-title{font-family:var(--font-mono);font-size:15px;color:var(--muted);margin-bottom:30px;opacity:0;animation:fadeUp .6s 1.4s forwards;line-height:1.7}
+.hero-title span{color:var(--accent2)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .6s 1.6s forwards}
+.btn{padding:13px 26px;border-radius:8px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:1px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .25s;border:none}
+.btn-primary{background:var(--accent);color:#000}
+.btn-primary:hover{box-shadow:0 0 30px rgba(0,229,255,0.4);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn-outline:hover{background:rgba(0,229,255,0.1);transform:translateY(-2px)}
+
+.hero-pic-wrap{display:flex;align-items:center;justify-content:center;opacity:0;animation:fadeIn .8s 1.8s forwards}
+.hero-pic-ring{width:230px;height:230px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));padding:3px;box-shadow:0 0 60px rgba(0,229,255,0.3),0 0 100px rgba(124,58,237,0.2)}
+.hero-pic-inner{width:100%;height:100%;border-radius:50%;background:var(--bg3);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-pic-inner img{width:100%;height:100%;object-fit:cover;object-position:top center}
+
+.blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.15}
+.blob1{width:400px;height:400px;background:var(--accent);top:-100px;right:0}
+.blob2{width:300px;height:300px;background:var(--accent2);bottom:0;left:200px}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.section-title{font-size:clamp(30px,4vw,50px);font-weight:800;letter-spacing:-2px;margin-bottom:48px;position:relative;display:inline-block}
+.section-title::after{content:'';position:absolute;bottom:-8px;left:0;width:60px;height:3px;background:var(--accent);border-radius:2px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-text{font-size:16px;line-height:1.85;color:var(--muted)}
+.about-text p+p{margin-top:16px}
+.about-text strong{color:var(--text)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;text-align:center;transition:all .3s}
+.stat-card:hover{border-color:var(--accent);box-shadow:0 0 24px rgba(0,229,255,.1)}
+.stat-num{font-size:34px;font-weight:800;color:var(--accent);font-family:var(--font-mono);letter-spacing:-1px}
+.stat-label{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:1px;text-transform:uppercase}
+
+/* SKILLS */
+#skills{background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.skill-cat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;transition:all .3s}
+.skill-cat:hover{border-color:var(--accent2);transform:translateY(-4px);box-shadow:var(--shadow)}
+.skill-cat-title{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{padding:5px 12px;border-radius:6px;font-size:12px;font-family:var(--font-mono);background:var(--bg3);color:var(--text);border:1px solid var(--border);transition:all .2s;cursor:default}
+.skill-tag:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PROJECTS */
+#projects{background:var(--bg2)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:26px}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;transition:all .35s;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.project-card:hover{transform:translateY(-6px);border-color:rgba(0,229,255,0.3);box-shadow:0 20px 60px rgba(0,0,0,.3),0 0 40px rgba(0,229,255,.05)}
+.project-card:hover::before{transform:scaleX(1)}
+.project-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;margin-bottom:18px}
+.project-name{font-size:19px;font-weight:700;margin-bottom:6px}
+.project-year{font-family:var(--font-mono);font-size:10px;color:var(--accent);letter-spacing:1.5px;margin-bottom:10px;text-transform:uppercase}
+.project-desc{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:18px}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.project-tag{padding:4px 10px;border-radius:4px;font-size:11px;font-family:var(--font-mono);background:rgba(0,229,255,0.07);color:var(--accent);border:1px solid rgba(0,229,255,0.18)}
+.project-links{display:flex;gap:10px;flex-wrap:wrap}
+.project-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:12px;color:var(--muted);text-decoration:none;padding:7px 14px;border:1px solid var(--border);border-radius:7px;background:var(--bg3);transition:all .2s}
+.project-link:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ACHIEVEMENTS */
+#achievements{background:var(--bg)}
+.ach-list{display:flex;flex-direction:column;gap:14px;max-width:860px}
+.ach-item{display:flex;align-items:flex-start;gap:18px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;transition:all .3s}
+.ach-item:hover{border-color:var(--accent3);box-shadow:0 0 30px rgba(245,158,11,.07)}
+.ach-icon{width:40px;height:40px;min-width:40px;border-radius:10px;background:rgba(245,158,11,0.1);color:var(--accent3);display:flex;align-items:center;justify-content:center;font-size:16px}
+.ach-text{font-size:15px;color:var(--text);line-height:1.6}
+
+/* CODING PROFILES */
+#coding{background:var(--bg2)}
+.coding-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.coding-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px 20px;text-align:center;text-decoration:none;color:var(--text);transition:all .3s;display:flex;flex-direction:column;align-items:center;gap:10px}
+.coding-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 0 40px rgba(0,229,255,.12)}
+.platform-icon{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:2px;overflow:hidden;flex-shrink:0}
+.platform-icon svg{width:56px;height:56px;border-radius:14px}
+.platform-icon.gh{background:#24292e;color:#fff;font-size:30px}
+.platform-icon.li{background:#0077b5;color:#fff;font-size:28px}
+.platform-icon.si{background:linear-gradient(135deg,#5a2da0,#8e44ad);color:#fff;font-size:18px;font-weight:700;font-family:var(--font-mono);letter-spacing:-1px}
+.coding-name{font-weight:700;font-size:16px}
+.coding-handle{font-family:var(--font-mono);font-size:11px;color:var(--muted);word-break:break-all}
+.coding-stat{font-family:var(--font-mono);font-size:11px;color:var(--accent);background:rgba(0,229,255,0.08);padding:4px 12px;border-radius:20px;border:1px solid rgba(0,229,255,0.2)}
+
+/* CERTIFICATIONS */
+#certifications{background:var(--bg)}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;transition:all .3s;display:flex;align-items:center;gap:18px}
+.cert-card:hover{border-color:var(--accent2);box-shadow:0 0 30px rgba(124,58,237,.1)}
+.cert-badge{width:50px;height:50px;min-width:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(135deg,var(--accent2),#9f67f5)}
+.cert-name{font-weight:700;font-size:15px;margin-bottom:4px}
+.cert-org{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+
+/* CONTACT */
+#contact{background:var(--bg2)}
+.contact-wrap{max-width:700px}
+.contact-lead{font-size:18px;color:var(--muted);line-height:1.8;margin-bottom:40px}
+.contact-links{display:flex;flex-direction:column;gap:14px;margin-bottom:40px}
+.contact-row{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 22px;text-decoration:none;color:var(--text);transition:all .3s}
+.contact-row:hover{border-color:var(--accent);color:var(--accent);transform:translateX(6px)}
+.contact-row i{font-size:17px;width:22px;color:var(--accent)}
+.contact-row span{font-family:var(--font-mono);font-size:13px}
+.mail-form{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:34px}
+.mail-form h3{font-size:21px;margin-bottom:22px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.form-group input,.form-group textarea{width:100%;padding:13px 16px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:var(--font-display);font-size:15px;outline:none;transition:border-color .25s;resize:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group textarea{height:110px}
+#send-btn{width:100%;padding:15px;background:var(--accent);color:#000;border:none;border-radius:10px;font-family:var(--font-mono);font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:all .25s}
+#send-btn:hover{box-shadow:0 0 30px rgba(0,229,255,.4);transform:translateY(-2px)}
+#form-msg{margin-top:12px;font-family:var(--font-mono);font-size:12px;color:var(--accent);text-align:center;display:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.cursor{animation:blink 1s infinite;color:var(--accent)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+  :root{--nav-w:0px}
+  #sidenav{display:none}
+  main{margin-left:0}
+  section{padding:60px 20px}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-pic-wrap{justify-content:center;order:-1}
+  .about-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="sidenav">
+  <div class="nav-logo">SK</div>
+  <a class="nav-item active" href="#home" data-section="home"><i class="fa-solid fa-house"></i>Home</a>
+  <a class="nav-item" href="#about" data-section="about"><i class="fa-solid fa-user"></i>About</a>
+  <a class="nav-item" href="#skills" data-section="skills"><i class="fa-solid fa-code"></i>Skills</a>
+  <a class="nav-item" href="#projects" data-section="projects"><i class="fa-solid fa-rocket"></i>Work</a>
+  <a class="nav-item" href="#achievements" data-section="achievements"><i class="fa-solid fa-trophy"></i>Wins</a>
+  <a class="nav-item" href="#coding" data-section="coding"><i class="fa-solid fa-terminal"></i>CP</a>
+  <a class="nav-item" href="#certifications" data-section="certifications"><i class="fa-solid fa-certificate"></i>Certs</a>
+  <a class="nav-item" href="#contact" data-section="contact"><i class="fa-solid fa-envelope"></i>Contact</a>
+  <div class="nav-spacer"></div>
+  <button id="theme-toggle" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section id="home">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Hello, world — I'm</div>
+      <h1 id="hero-name"></h1>
+      <p class="hero-title">
+        3rd Year CS Undergraduate &nbsp;·&nbsp; <span>AI/ML &amp; Full-Stack</span><br>
+        KL University, Andhra Pradesh &nbsp;·&nbsp; GPA: <span>9.56 / 10</span>
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i>Hire Me</a>
+        <a href="https://drive.google.com/file/d/1X7nMvEw1NmKKGATxABbOla6LhoOkk0cq/view?usp=drive_link" target="_blank" class="btn btn-outline"><i class="fa-solid fa-download"></i>Resume</a>
+        <a href="https://github.com/Sirisha-05/" target="_blank" class="btn btn-outline"><i class="fa-brands fa-github"></i>GitHub</a>
+      </div>
+    </div>
+    <div class="hero-pic-wrap">
+      <div class="hero-pic-ring">
+        <div class="hero-pic-inner">
+          <img
+            src="https://lh3.googleusercontent.com/d/1WP-CRSn-K893vDm1aNB74pjs3faOX8O2"
+            alt="Sirisha Kancherla"
+            onerror="this.src='https://drive.google.com/uc?export=view&id=1WP-CRSn-K893vDm1aNB74pjs3faOX8O2'"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title reveal">About Me</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm <strong>Sirisha Kancherla</strong>, a CS undergraduate at KL University with a <strong>9.56 CGPA</strong>, passionate about building systems that solve real problems — from a Java code visualizer to an autonomous braking system powered by YOLO.</p>
+      <p>My work spans <strong>full-stack development</strong> (Spring Boot + React), <strong>machine learning</strong> (TensorFlow, OpenCV, YOLO), and <strong>competitive programming</strong>. I love the intersection of theory and practice — understanding how code runs in memory, how models make decisions at the edge.</p>
+      <p>Finalist at <strong>Hack with Hyderabad (Microsoft 2025)</strong>, Team Lead at <strong>Smart India Hackathon</strong>, and holder of a <strong>published patent</strong> for my Smart Chimney IoT system. Currently interning in ML at Jyesta.</p>
+    </div>
+    <div class="stat-grid reveal">
+      <div class="stat-card"><div class="stat-num">9.56</div><div class="stat-label">CGPA</div></div>
+      <div class="stat-card"><div class="stat-num">300+</div><div class="stat-label">LeetCode Solved</div></div>
+      <div class="stat-card"><div class="stat-num">1700+</div><div class="stat-label">LeetCode Rating</div></div>
+      <div class="stat-card"><div class="stat-num">Top 1K</div><div class="stat-label">of 53K+ Students</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title reveal">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-cat reveal">
+      <div class="skill-cat-title"><i class="fa-solid fa-laptop-code"></i>Languages</div>
+      <div class="skill-tags"><span class="skill-tag">Java</span><span class="skill-tag">Python</span><span class="skill-tag">C++</span><span class="skill-tag">SQL</span><span class="skill-tag">JavaScript</span></div>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-title"><i class="fa-solid fa-globe"></i>Web Development</div>
+      <div class="skill-tags"><span class="skill-tag">React</span><span class="skill-tag">Spring Boot</span><span class="skill-tag">HTML/CSS</span><span class="skill-tag">JWT Auth</span><span class="skill-tag">REST APIs</span></div>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-title"><i class="fa-solid fa-brain"></i>AI / ML</div>
+      <div class="skill-tags"><span class="skill-tag">TensorFlow</span><span class="skill-tag">OpenCV</span><span class="skill-tag">YOLO</span><span class="skill-tag">NumPy</span><span class="skill-tag">Pandas</span><span class="skill-tag">Matplotlib</span></div>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-title"><i class="fa-solid fa-database"></i>Core CS</div>
+      <div class="skill-tags"><span class="skill-tag">DBMS</span><span class="skill-tag">OS</span><span class="skill-tag">CN</span><span class="skill-tag">OOP</span><span class="skill-tag">DSA</span><span class="skill-tag">MySQL</span></div>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-title"><i class="fa-solid fa-wrench"></i>Tools &amp; DevOps</div>
+      <div class="skill-tags"><span class="skill-tag">Git</span><span class="skill-tag">GitHub</span><span class="skill-tag">Docker</span><span class="skill-tag">VS Code</span><span class="skill-tag">Raspberry Pi</span></div>
+    </div>
+    <div class="skill-cat reveal">
+      <div class="skill-cat-title"><i class="fa-solid fa-cloud"></i>Cloud &amp; IoT</div>
+      <div class="skill-tags"><span class="skill-tag">AWS CLF-C02</span><span class="skill-tag">Salesforce AI</span><span class="skill-tag">Sensor Integration</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2 class="section-title reveal">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-icon">🔍</div>
+      <div class="project-year">2026 – Present</div>
+      <div class="project-name">IRIS – Java Code Visualizer</div>
+      <div class="project-desc">A self-initiated Java execution engine that traces code step-by-step — visualizing variable states, memory allocation, array changes, and control flow in real time. Adjustable visualization speed for self-paced learning.</div>
+      <div class="project-tags"><span class="project-tag">Spring Boot</span><span class="project-tag">React</span><span class="project-tag">Java</span><span class="project-tag">AST Parsing</span></div>
+      <div class="project-links">
+        <a href="https://github.com/Sirisha-05/IRIS_JAVA_VISUALIZER" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🚗</div>
+      <div class="project-year">2025</div>
+      <div class="project-name">AI Emergency Braking System</div>
+      <div class="project-desc">Real-time autonomous vehicle safety on Raspberry Pi. YOLO detects obstacles, estimates distance via bounding boxes, and controls a servo motor to brake, slow, or proceed — with traffic signal recognition and lane-change assistance.</div>
+      <div class="project-tags"><span class="project-tag">YOLO</span><span class="project-tag">OpenCV</span><span class="project-tag">Raspberry Pi</span><span class="project-tag">NumPy</span></div>
+      <div class="project-links">
+        <a href="https://github.com/Sirisha-05/AI_BASED_EMERGENCY_BRAKING_SYSTEM" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🎓</div>
+      <div class="project-year">2025 – Smart India Hackathon</div>
+      <div class="project-name">Smart Attendance System</div>
+      <div class="project-desc">ML face-recognition attendance for Punjab's midday meal scheme. Captures 5 photos per student to train a personalized model, marks attendance without duplicates, records percentage, and routes leftover meal data to nearby schools.</div>
+      <div class="project-tags"><span class="project-tag">Face Recognition</span><span class="project-tag">ML</span><span class="project-tag">Python</span><span class="project-tag">SIH 2025</span></div>
+      <div class="project-links">
+        <a href="https://github.com/Sirisha-05/Smart_Attendance" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">✈️</div>
+      <div class="project-year">2024</div>
+      <div class="project-name">Travel Booking Platform</div>
+      <div class="project-desc">Full-stack travel platform for flights, car rentals, and stays. JWT-based auth, role-based admin dashboard with full CRUD, payment processing, and automated email booking receipts.</div>
+      <div class="project-tags"><span class="project-tag">Spring Boot</span><span class="project-tag">React</span><span class="project-tag">MySQL</span><span class="project-tag">JWT</span></div>
+      <div class="project-links">
+        <a href="https://github.com/Sirisha-05/Travel_Booking_Platform" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🔬</div>
+      <div class="project-year">2025 – Microsoft Hackathon Finalist</div>
+      <div class="project-name">AI Smart Research Assistant</div>
+      <div class="project-desc">Multi-modal AI research tool built as Team Lead — finalist at Hack with Hyderabad (Microsoft) among 500+ teams. Student, Teacher, and Researcher modes with document scoring and role-tailored AI insights via NLP models.</div>
+      <div class="project-tags"><span class="project-tag">AI/NLP</span><span class="project-tag">Multi-model</span><span class="project-tag">Team Lead</span></div>
+      <div class="project-links">
+        <a href="https://github.com/Sirisha-05/" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-icon">🏆</div>
+      <div class="project-year">2023 – 1st Rank · Patent Published</div>
+      <div class="project-name">Smart Chimney System</div>
+      <div class="project-desc">IoT kitchen safety with LDR auto-lighting, gas sensor–controlled exhaust fan, temperature/smoke fire detection, buzzer alarm, and auto-call to fire station. 1st rank among 4500+ at IoT Expo 2023, patent published.</div>
+      <div class="project-tags"><span class="project-tag">IoT</span><span class="project-tag">Sensors</span><span class="project-tag">Arduino</span><span class="project-tag">Patent</span></div>
+      <div class="project-links">
+        <a href="https://github.com/Sirisha-05/" target="_blank" class="project-link"><i class="fa-brands fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <h2 class="section-title reveal">Achievements</h2>
+  <div class="ach-list">
+    <div class="ach-item reveal"><div class="ach-icon"><i class="fa-solid fa-medal"></i></div><div class="ach-text"><strong>Hack with Hyderabad 2025 (Microsoft)</strong> — Finalist among 500+ teams, led development of AI Smart Research Assistant.</div></div>
+    <div class="ach-item reveal"><div class="ach-icon"><i class="fa-solid fa-trophy"></i></div><div class="ach-text"><strong>1st Rank at IoT Expo 2023</strong> — Won among 4500+ university participants for the Smart Chimney System.</div></div>
+    <div class="ach-item reveal"><div class="ach-icon"><i class="fa-solid fa-scroll"></i></div><div class="ach-text"><strong>Published Patent</strong> — Smart Chimney system patent officially published.</div></div>
+    <div class="ach-item reveal"><div class="ach-icon"><i class="fa-solid fa-ranking-star"></i></div><div class="ach-text"><strong>Top 1000 of 53,000+ students</strong> in Smart Interviews national ranking.</div></div>
+    <div class="ach-item reveal"><div class="ach-icon"><i class="fa-solid fa-code"></i></div><div class="ach-text"><strong>LeetCode 1700+ Rating</strong> — Solved 300+ problems, 2★ CodeChef, 1000+ Codeforces.</div></div>
+    <div class="ach-item reveal"><div class="ach-icon"><i class="fa-solid fa-flag"></i></div><div class="ach-text"><strong>Smart India Hackathon (SIH) 2025</strong> — Team Lead for ML-based Smart Attendance System development.</div></div>
+    <div class="ach-item reveal"><div class="ach-icon"><i class="fa-brands fa-amazon"></i></div><div class="ach-text"><strong>Amazon Future Engineering Bootcamp</strong> — Selected for January 2025 cohort.</div></div>
+    <div class="ach-item reveal"><div class="ach-icon"><i class="fa-solid fa-star"></i></div><div class="ach-text"><strong>Guidewire Developer Trainee Program – Phase 2</strong> — Selected for the competitive trainee program.</div></div>
+    <div class="ach-item reveal"><div class="ach-icon"><i class="fa-solid fa-briefcase"></i></div><div class="ach-text"><strong>ML Internship at Jyesta (Jun–Aug 2025)</strong> — Trained ML models on real-world datasets including data preprocessing, feature engineering, and model evaluation.</div></div>
+  </div>
+</section>
+
+<!-- CODING PROFILES -->
+<section id="coding">
+  <h2 class="section-title reveal">Coding Profiles</h2>
+  <div class="coding-grid">
+
+    <!-- LeetCode -->
+    <a class="coding-card reveal" href="https://leetcode.com/u/klu2300030298_siri/" target="_blank">
+      <div class="platform-icon">
+        <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <rect width="56" height="56" rx="12" fill="#1a1a1a"/>
+          <path d="M32.5 38H18c-1 0-1.8-.8-1.8-1.8s.8-1.8 1.8-1.8h14.5c1 0 1.8.8 1.8 1.8s-.8 1.8-1.8 1.8z" fill="#FFA116"/>
+          <path d="M25.5 46c-.5 0-1-.2-1.3-.5L14.7 36c-.7-.7-.7-1.9 0-2.6l9.5-9.5c.7-.7 1.9-.7 2.6 0s.7 1.9 0 2.6L19 34.7l8.2 8.2c.7.7.7 1.9 0 2.6-.4.3-.9.5-1.7.5z" fill="#FFA116"/>
+          <path d="M37.5 46c-.5 0-1-.2-1.3-.5-.7-.7-.7-1.9 0-2.6l8.2-8.2-8.2-8.2c-.7-.7-.7-1.9 0-2.6s1.9-.7 2.6 0l9.5 9.5c.7.7.7 1.9 0 2.6L38.8 45.5c-.4.3-.9.5-1.3.5z" fill="#B3B3B3"/>
+        </svg>
+      </div>
+      <div class="coding-name">LeetCode</div>
+      <div class="coding-handle">klu2300030298_siri</div>
+      <div class="coding-stat">1700+ Rating · 300+ Solved</div>
+    </a>
+
+    <!-- CodeChef -->
+    <a class="coding-card reveal" href="https://www.codechef.com/users/kl2300030298" target="_blank">
+      <div class="platform-icon">
+        <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <rect width="56" height="56" rx="12" fill="#5B4638"/>
+          <!-- chef hat simplified -->
+          <ellipse cx="28" cy="22" rx="14" ry="10" fill="#fff"/>
+          <rect x="16" y="28" width="24" height="14" rx="2" fill="#fff"/>
+          <ellipse cx="22" cy="18" rx="5" ry="6" fill="#fff"/>
+          <ellipse cx="34" cy="18" rx="5" ry="6" fill="#fff"/>
+          <ellipse cx="28" cy="16" rx="5" ry="7" fill="#fff"/>
+          <path d="M18 33 Q28 38 38 33" stroke="#5B4638" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="coding-name">CodeChef</div>
+      <div class="coding-handle">kl2300030298</div>
+      <div class="coding-stat">2★ Rating</div>
+    </a>
+
+    <!-- Codeforces -->
+    <a class="coding-card reveal" href="https://codeforces.com/profile/klu2300030298" target="_blank">
+      <div class="platform-icon">
+        <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <rect width="56" height="56" rx="12" fill="#1A3A6B"/>
+          <rect x="10" y="28" width="10" height="18" rx="2" fill="#E84749"/>
+          <rect x="23" y="18" width="10" height="28" rx="2" fill="#ffffff"/>
+          <rect x="36" y="33" width="10" height="13" rx="2" fill="#E84749"/>
+        </svg>
+      </div>
+      <div class="coding-name">Codeforces</div>
+      <div class="coding-handle">klu2300030298</div>
+      <div class="coding-stat">1000+ Rating</div>
+    </a>
+
+    <!-- HackerRank -->
+    <a class="coding-card reveal" href="https://www.hackerrank.com/profile/h2300030298" target="_blank">
+      <div class="platform-icon">
+        <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <rect width="56" height="56" rx="12" fill="#2EC866"/>
+          <text x="28" y="38" text-anchor="middle" font-size="26" font-family="monospace" font-weight="bold" fill="#fff">HR</text>
+        </svg>
+      </div>
+      <div class="coding-name">HackerRank</div>
+      <div class="coding-handle">h2300030298</div>
+      <div class="coding-stat">Active Participant</div>
+    </a>
+
+    <!-- Smart Interviews -->
+    <a class="coding-card reveal" href="https://smartinterviews.in/editprofile/codingDetails" target="_blank">
+      <div class="platform-icon si">SI</div>
+      <div class="coding-name">Smart Interviews</div>
+      <div class="coding-handle">Sirisha Kancherla</div>
+      <div class="coding-stat">Top 1000 / 53,000+</div>
+    </a>
+
+    <!-- GitHub -->
+    <a class="coding-card reveal" href="https://github.com/Sirisha-05/" target="_blank">
+      <div class="platform-icon gh"><i class="fa-brands fa-github"></i></div>
+      <div class="coding-name">GitHub</div>
+      <div class="coding-handle">Sirisha-05</div>
+      <div class="coding-stat">All Projects</div>
+    </a>
+
+    <!-- LinkedIn -->
+    <a class="coding-card reveal" href="https://linkedin.com/in/kancherla-sirisha-a38137300/" target="_blank">
+      <div class="platform-icon li"><i class="fa-brands fa-linkedin-in"></i></div>
+      <div class="coding-name">LinkedIn</div>
+      <div class="coding-handle">kancherla-sirisha</div>
+      <div class="coding-stat">Connect with me</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <h2 class="section-title reveal">Certifications</h2>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-badge">☁️</div>
+      <div><div class="cert-name">AWS Certified Cloud Practitioner</div><div class="cert-org">Amazon Web Services · CLF-C02</div></div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-badge">🤖</div>
+      <div><div class="cert-name">Salesforce AI Associate</div><div class="cert-org">Salesforce</div></div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-badge">🇬🇧</div>
+      <div><div class="cert-name">Cambridge English Language Skills</div><div class="cert-org">Cambridge University Press &amp; Assessment</div></div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-badge">📜</div>
+      <div><div class="cert-name">Published Patent</div><div class="cert-org">Smart Chimney IoT System</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title reveal">Contact Me</h2>
+  <div class="contact-wrap">
+    <p class="contact-lead reveal">Always open to collaborations, opportunities, or just a conversation about tech. Reach out through any channel below or send a message directly.</p>
+    <div class="contact-links reveal">
+      <a class="contact-row" href="mailto:2300030298cseh1@gmail.com">
+        <i class="fa-solid fa-envelope"></i><span>2300030298cseh1@gmail.com</span>
+      </a>
+      <a class="contact-row" href="tel:+917995901373">
+        <i class="fa-solid fa-phone"></i><span>+91-7995901373</span>
+      </a>
+      <a class="contact-row" href="https://linkedin.com/in/kancherla-sirisha-a38137300/" target="_blank">
+        <i class="fa-brands fa-linkedin"></i><span>linkedin.com/in/kancherla-sirisha-a38137300</span>
+      </a>
+      <a class="contact-row" href="https://github.com/Sirisha-05/" target="_blank">
+        <i class="fa-brands fa-github"></i><span>github.com/Sirisha-05</span>
+      </a>
+      <a class="contact-row" href="https://kancherla-sirisha.netlify.app/" target="_blank">
+        <i class="fa-solid fa-globe"></i><span>kancherla-sirisha.netlify.app</span>
+      </a>
+    </div>
+    <div class="mail-form reveal">
+      <h3>Send me a message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="f-name" placeholder="Jane Doe"/>
+      </div>
+      <div class="form-group">
+        <label>Your Email</label>
+        <input type="email" id="f-email" placeholder="jane@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="f-msg" placeholder="Hi Sirisha, I'd love to connect about..."></textarea>
+      </div>
+      <button id="send-btn">Send Message &nbsp;<i class="fa-solid fa-arrow-right"></i></button>
+      <div id="form-msg">✅ Opening your email client...</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+// TYPEWRITER
+const fullName = "Sirisha Kancherla";
+const nameEl = document.getElementById("hero-name");
+let idx = 0;
+function type(){
+  if(idx < fullName.length){
+    nameEl.innerHTML = fullName.slice(0,idx+1)+'<span class="cursor">|</span>';
+    idx++;
+    setTimeout(type, idx===1?400:65);
+  } else {
+    setTimeout(()=>{ nameEl.innerHTML = fullName; }, 2200);
+  }
+}
+setTimeout(type, 600);
+
+// THEME TOGGLE
+const toggle = document.getElementById("theme-toggle");
+const tIcon = toggle.querySelector("i");
+toggle.addEventListener("click",()=>{
+  const dark = document.documentElement.dataset.theme==="dark";
+  document.documentElement.dataset.theme = dark?"light":"dark";
+  tIcon.className = dark?"fa-solid fa-sun":"fa-solid fa-moon";
+});
+
+// ACTIVE NAV ON SCROLL
+const sections = document.querySelectorAll("section");
+const navItems = document.querySelectorAll(".nav-item");
+const navObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navItems.forEach(n=>n.classList.remove("active"));
+      const a = document.querySelector(`.nav-item[data-section="${e.target.id}"]`);
+      if(a) a.classList.add("active");
+    }
+  });
+},{threshold:0.35});
+sections.forEach(s=>navObs.observe(s));
+
+// SCROLL REVEAL
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("visible"); });
+},{threshold:0.1});
+document.querySelectorAll(".reveal").forEach(el=>revObs.observe(el));
+
+// CONTACT FORM → MAILTO
+document.getElementById("send-btn").addEventListener("click",()=>{
+  const n = document.getElementById("f-name").value.trim();
+  const e = document.getElementById("f-email").value.trim();
+  const m = document.getElementById("f-msg").value.trim();
+  if(!n||!e||!m){alert("Please fill all fields.");return;}
+  window.location.href = `mailto:2300030298cseh1@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(n)}&body=${encodeURIComponent("From: "+n+"\nEmail: "+e+"\n\n"+m)}`;
+  const fm = document.getElementById("form-msg");
+  fm.style.display="block";
+  setTimeout(()=>fm.style.display="none",4000);
+});
+</script>
+</body>
+</html>
